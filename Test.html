@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baron&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: clamp(1rem, 4vw, 2.5rem);
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .title {
+            font-family: 'BARON', Arial, sans-serif;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff, #00ff00);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: clamp(0.5rem, 2vw, 1.5rem);
+            text-align: center;
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+            color: #00f5ff;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border-right: 3px solid #00f5ff;
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto;
+            display: inline-block;
+            position: relative;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+        
+        .subtitle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+            opacity: 0;
+            animation: glitch-scan 4s infinite;
+            pointer-events: none;
+        }
+        
+        .subtitle::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 245, 255, 0.1) 2px,
+                rgba(0, 245, 255, 0.1) 4px
+            );
+            opacity: 0;
+            animation: glitch-lines 4s infinite;
+            pointer-events: none;
+        }
+        
+        .subtitle.glitch {
+            animation: glitch-shake 0.3s ease-in-out, blink-caret 0.75s step-end infinite;
+            text-shadow: 
+                2px 0 #ff00ff,
+                -2px 0 #00ff00,
+                0 2px #ffff00,
+                0 -2px #ff0080;
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00f5ff; }
+        }
+        
+        @keyframes glitch-shake {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(-2px, 1px); }
+            20% { transform: translate(2px, -1px); }
+            30% { transform: translate(-1px, 2px); }
+            40% { transform: translate(1px, -2px); }
+            50% { transform: translate(-2px, -1px); }
+            60% { transform: translate(2px, 1px); }
+            70% { transform: translate(-1px, -2px); }
+            80% { transform: translate(1px, 2px); }
+            90% { transform: translate(-2px, 1px); }
+        }
+        
+        @keyframes glitch-scan {
+            0%, 90%, 100% { opacity: 0; }
+            95% { opacity: 0.8; transform: translateX(-100%); }
+            97% { opacity: 0.8; transform: translateX(100%); }
+        }
+        
+        @keyframes glitch-lines {
+            0%, 85%, 100% { opacity: 0; }
+            90% { opacity: 0.6; }
+            95% { opacity: 0.3; }
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            margin-top: clamp(1rem, 3vw, 2.5rem);
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(45deg, rgba(0, 245, 255, 0.2), rgba(255, 0, 255, 0.2));
+            border: 2px solid transparent;
+            border-radius: 25px;
+            padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1.5rem, 4vw, 2.5rem);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            white-space: nowrap;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 245, 255, 0.3);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            border-color: #00f5ff;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+        }
+        
+        .user-btn.active {
+            background: linear-gradient(45deg, #00ff00, #00f5ff);
+            border-color: #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+        
+        .admin-btn.active {
+            background: linear-gradient(45deg, #ff0080, #ff00ff);
+            border-color: #ff0080;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .admin-controls {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            border: 2px solid #00f5ff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+        
+        .admin-controls.visible {
+            display: block;
+        }
+        
+        .admin-controls h3 {
+            color: #00f5ff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .control-btn {
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 245, 255, 0.3);
+        }
+        
+        .control-btn.danger {
+            background: linear-gradient(45deg, #ff0080, #ff4040);
+        }
+        
+        .control-btn.success {
+            background: linear-gradient(45deg, #00ff80, #40ff40);
+        }
+        
+        .column-selector {
+            margin-top: 1rem;
+        }
+        
+        .column-selector label {
+            color: #8892b0;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        
+        .column-selector select {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00f5ff;
+            border-radius: 5px;
+            padding: 0.5rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(1rem, 3vw, 2.5rem);
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+            width: 100%;
+        }
+        
+        .gallery-grid.cols-1 { grid-template-columns: 1fr; }
+        .gallery-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(45%, 300px), 1fr)); }
+        .gallery-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(30%, 250px), 1fr)); }
+        .gallery-grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(min(22%, 200px), 1fr)); }
+        .gallery-grid.cols-5 { grid-template-columns: repeat(auto-fit, minmax(min(18%, 180px), 1fr)); }
+        .gallery-grid.cols-6 { grid-template-columns: repeat(auto-fit, minmax(min(15%, 150px), 1fr)); }
+        
+        .gallery-item {
+            position: relative;
+            height: clamp(250px, 30vw, 350px);
+            border-radius: clamp(10px, 2vw, 20px);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(255, 0, 255, 0.1));
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+        
+        .gallery-item.has-image {
+            height: auto;
+            min-height: clamp(250px, 30vw, 350px);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #00f5ff;
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.3);
+        }
+        
+        .item-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(1rem, 4vw, 2.5rem);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(22, 33, 62, 0.8));
+            transition: all 0.3s ease;
+        }
+        
+        .item-content.with-image {
+            position: relative;
+            inset: auto;
+            justify-content: flex-start;
+            padding: clamp(1rem, 3vw, 2rem);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+        }
+        
+        .gallery-item:hover .item-content {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(255, 0, 255, 0.2));
+        }
+        
+        .item-icon {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: clamp(0.5rem, 2vw, 1.5rem);
+            filter: drop-shadow(0 0 20px currentColor);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .item-image.visible {
+            display: block;
+        }
+        
+        .upload-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 245, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .upload-btn:hover {
+            background: rgba(255, 0, 255, 0.8);
+            transform: scale(1.1);
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 0, 0, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .delete-btn:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: scale(1.1);
+        }
+        
+        .admin-panel {
+            position: fixed;
+            top: clamp(10px, 2vw, 25px);
+            right: clamp(10px, 2vw, 25px);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            border: 2px solid #00f5ff;
+            border-radius: clamp(10px, 2vw, 20px);
+            padding: clamp(1rem, 3vw, 2rem);
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+            max-width: min(320px, 90vw);
+            width: auto;
+        }
+        
+        .admin-login {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .admin-input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00f5ff;
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+        
+        .admin-input::placeholder {
+            color: #8892b0;
+        }
+        
+        .admin-btn {
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem 1.5rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 245, 255, 0.3);
+        }
+        
+        .admin-status {
+            color: #00ff00;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 0, 0, 0.8);
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            background: rgba(255, 0, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .edit-btn:hover {
+            background: rgba(0, 245, 255, 0.8);
+            transform: scale(1.1);
+        }
+        
+        .photo-editor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .editor-container {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 90vw;
+            max-height: 90vh;
+            border: 2px solid #00f5ff;
+            box-shadow: 0 0 50px rgba(0, 245, 255, 0.5);
+            display: flex;
+            gap: 2rem;
+            overflow: hidden;
+        }
+        
+        .editor-canvas-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 400px;
+        }
+        
+        .editor-controls {
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .editor-canvas {
+            max-width: 100%;
+            max-height: 500px;
+            border: 2px solid #00f5ff;
+            border-radius: 10px;
+            cursor: crosshair;
+        }
+        
+        .control-group {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            border: 1px solid rgba(0, 245, 255, 0.3);
+        }
+        
+        .control-title {
+            color: #00f5ff;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .control-slider {
+            width: 100%;
+            margin: 0.5rem 0;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .control-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .control-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .control-label {
+            color: #8892b0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+        
+        .editor-btn {
+            background: linear-gradient(45deg, #00f5ff, #ff00ff);
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .editor-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 245, 255, 0.3);
+        }
+        
+        .editor-btn.danger {
+            background: linear-gradient(45deg, #ff0080, #ff4040);
+        }
+        
+        .editor-btn.success {
+            background: linear-gradient(45deg, #00ff80, #40ff40);
+        }
+        
+        .crop-overlay {
+            position: absolute;
+            border: 2px dashed #00f5ff;
+            background: rgba(0, 245, 255, 0.1);
+            cursor: move;
+            display: none;
+        }
+        
+        .crop-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00f5ff;
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .crop-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+        .crop-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
+        .crop-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+        .crop-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
+        
+        .filter-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn {
+            background: rgba(0, 245, 255, 0.2);
+            border: 1px solid #00f5ff;
+            border-radius: 5px;
+            padding: 0.5rem;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(0, 245, 255, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .item-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .item-description {
+            font-size: 0.9rem;
+            color: #8892b0;
+            text-align: center;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+        
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00f5ff;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            border: 2px solid #00f5ff;
+            box-shadow: 0 0 50px rgba(0, 245, 255, 0.5);
+            text-align: center;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: #00f5ff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .close-btn:hover {
+            color: #ff00ff;
+            transform: rotate(90deg);
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00f5ff;
+            font-weight: bold;
+        }
+        
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #8892b0;
+            font-weight: bold;
+        }
+        
+        .security-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 165, 0, 0.9);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .fullscreen-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .viewer-container {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .viewer-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0, 245, 255, 0.3);
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+        
+        .viewer-image.zoomed {
+            transform: scale(2);
+            cursor: zoom-out;
+        }
+        
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 245, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: clamp(40px, 8vw, 70px);
+            height: clamp(40px, 8vw, 70px);
+            color: white;
+            font-size: clamp(1rem, 3vw, 2rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .viewer-nav:hover {
+            background: rgba(255, 0, 255, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .viewer-nav.prev {
+            left: clamp(-60px, -10vw, -90px);
+        }
+        
+        .viewer-nav.next {
+            right: clamp(-60px, -10vw, -90px);
+        }
+        
+        .viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 0, 0, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .viewer-close:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: scale(1.1);
+        }
+        
+        .viewer-info {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            border: 2px solid #00f5ff;
+        }
+        
+        .viewer-counter {
+            color: #00f5ff;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem;
+            }
+            
+            .admin-panel {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 2rem;
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .viewer-nav.prev {
+                left: 10px;
+            }
+            
+            .viewer-nav.next {
+                right: 10px;
+            }
+            
+            .subtitle {
+                font-size: clamp(0.8rem, 4vw, 1.2rem);
+                letter-spacing: 0.1em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                margin-bottom: 2rem;
+            }
+            
+            .admin-controls {
+                padding: 1rem;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .control-btn {
+                width: 100%;
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .gallery-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .gallery-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+            .gallery-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+            .gallery-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Particles Background -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-black shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img src="logo.jpg.jpg" alt="Hackerade Logo" class="h-12 w-35 rounded-lg shadow-lg cyber-glow" />
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-red-500 font-medium transition-colors">Home</a>
+                    <a href="Training.html" class="text-gray-300 hover:text-red-500 font-medium transition-colors">Training</a>
+                    <a href="services.html" class="text-gray-300 hover:text-red-500 font-medium transition-colors">Services</a>                   
+                    <a href="Gallery.html" class="text-gray-300 hover:text-red-500 font-medium transition-colors">Gallery</a>
+                    <a href="About.html" class="text-gray-300 hover:text-red-500 font-medium transition-colors">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-red-500 font-medium transition-colors">Contacts</a>
+                   
+                    <button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors cyber-glow">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="security-notice" id="securityNotice">
+        🔒 Secure Session Active
+    </div>
+    
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-login" id="adminLogin">
+            <input type="password" id="adminPassword" class="admin-input" placeholder="Admin Password" maxlength="50" autocomplete="current-password" />
+            <div class="captcha-container" style="margin: 1rem 0; padding: 1rem; background: rgba(0, 0, 0, 0.3); border-radius: 8px; border: 1px solid #00f5ff;">
+                <div style="color: #00f5ff; font-size: 0.9rem; margin-bottom: 0.5rem; text-align: center; font-weight: bold;">Security Verification</div>
+                <div style="color: white; font-size: 1.2rem; text-align: center; margin-bottom: 0.5rem; font-weight: bold; font-family: monospace;" id="captchaQuestion">5 + 3</div>
+                <input type="number" id="captchaAnswer" class="admin-input" placeholder="Enter answer" style="text-align: center;" />
+                <button onclick="generateCaptcha()" style="background: rgba(0, 245, 255, 0.3); border: 1px solid #00f5ff; border-radius: 5px; padding: 0.3rem 0.8rem; color: white; font-size: 0.8rem; margin-top: 0.5rem; cursor: pointer; font-weight: bold;">🔄 New Question</button>
+            </div>
+            <div id="lockoutTimer" style="color: #ff0080; font-size: 0.9rem; text-align: center; margin: 0.5rem 0; font-weight: bold; display: none;"></div>
+            <button onclick="adminLogin()" class="admin-btn" id="loginBtn">LOGIN</button>
+            <button onclick="showForgotPassword()" class="admin-btn" style="background: rgba(255, 165, 0, 0.8); margin-top: 0.5rem;">FORGOT PASSWORD?</button>
+        </div>
+        <div id="forgotPasswordForm" style="display: none;">
+            <div style="color: #00f5ff; font-size: 0.9rem; margin-bottom: 1rem; text-align: center; font-weight: bold;">
+                Enter admin email to reset password
+            </div>
+            <input type="email" id="resetEmail" class="admin-input" placeholder="Admin Email" maxlength="100" autocomplete="email" />
+            <button onclick="sendResetToken()" class="admin-btn">SEND RESET CODE</button>
+            <button onclick="showLoginForm()" class="admin-btn" style="background: rgba(128, 128, 128, 0.8); margin-top: 0.5rem;">BACK TO LOGIN</button>
+        </div>
+        <div id="resetPasswordForm" style="display: none;">
+            <div style="color: #00f5ff; font-size: 0.9rem; margin-bottom: 1rem; text-align: center; font-weight: bold;">
+                Enter reset code and new password
+            </div>
+            <input type="text" id="resetCode" class="admin-input" placeholder="Reset Code" maxlength="6" pattern="[0-9]{6}" />
+            <input type="password" id="newPassword" class="admin-input" placeholder="New Password (min 8 chars)" minlength="8" maxlength="50" autocomplete="new-password" />
+            <input type="password" id="confirmPassword" class="admin-input" placeholder="Confirm Password" minlength="8" maxlength="50" autocomplete="new-password" />
+            <button onclick="resetPassword()" class="admin-btn">RESET PASSWORD</button>
+            <button onclick="showLoginForm()" class="admin-btn" style="background: rgba(128, 128, 128, 0.8); margin-top: 0.5rem;">BACK TO LOGIN</button>
+        </div>
+        <div id="adminLoggedIn" style="display: none;">
+            <div class="admin-status">Admin Mode Active</div>
+            <div style="font-size: 0.8rem; color: #8892b0; text-align: center; margin: 0.5rem 0; font-weight: bold;">
+                Session: <span id="sessionTimer">60:00</span>
+            </div>
+            <div style="font-size: 0.7rem; color: #00f5ff; text-align: center; margin: 0.3rem 0; font-weight: bold;">
+                🌐 Server Sync: <span id="syncStatus">Syncing...</span>
+            </div>
+            <button onclick="adminLogout()" class="logout-btn">LOGOUT</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="title">HACKERADE GALLERY</h1>
+            <p class="subtitle" id="subtitle"></p>
+            <div class="nav-links">
+                <button onclick="switchToUserMode()" class="nav-btn user-btn" id="userBtn">👤 USER VIEW</button>
+                <button onclick="switchToAdminMode()" class="nav-btn admin-btn" id="adminBtn">🔐 ADMIN VIEW</button>
+            </div>
+        </div>
+        
+        <div class="admin-controls" id="adminControls">
+            <h3>🛠️ GALLERY MANAGEMENT</h3>
+            <div class="control-buttons">
+                <button class="control-btn success" onclick="addNewSection()">➕ ADD SECTION</button>
+                <button class="control-btn danger" onclick="deleteLastSection()">🗑️ DELETE LAST</button>
+                <button class="control-btn" onclick="clearAllSections()">🧹 CLEAR ALL</button>
+                <button class="control-btn" onclick="resetToDefault()">🔄 RESET DEFAULT</button>
+            </div>
+            
+            <div class="bulk-upload-section" style="margin-top: 1.5rem; padding: 1rem; background: rgba(0, 245, 255, 0.1); border-radius: 10px; border: 1px solid rgba(0, 245, 255, 0.3);">
+                <h4 style="color: #00f5ff; margin-bottom: 1rem; text-align: center; font-size: 1.1rem;">📁 BULK IMAGE UPLOAD</h4>
+                
+                <div class="bulk-upload-options" style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <button class="control-btn" onclick="document.getElementById('bulkFileInput').click()" style="flex: 1; min-width: 200px;">
+                        📤 SELECT MULTIPLE IMAGES
+                    </button>
+                    <button class="control-btn" onclick="document.getElementById('folderInput').click()" style="flex: 1; min-width: 200px;">
+                        📂 UPLOAD FOLDER
+                    </button>
+                </div>
+                
+                <input type="file" id="bulkFileInput" multiple accept="image/*" style="display: none;" onchange="handleBulkUpload(this.files)">
+                <input type="file" id="folderInput" webkitdirectory directory multiple accept="image/*" style="display: none;" onchange="handleFolderUpload(this.files)">
+                
+                <div class="upload-progress" id="uploadProgress" style="display: none; margin-top: 1rem;">
+                    <div style="color: #00f5ff; font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: bold;">
+                        <span id="progressText">Processing images...</span>
+                        <span id="progressCount" style="float: right;">0/0</span>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border-radius: 10px; height: 8px; overflow: hidden;">
+                        <div id="progressBar" style="background: linear-gradient(45deg, #00f5ff, #ff00ff); height: 100%; width: 0%; transition: width 0.3s ease; border-radius: 10px;"></div>
+                    </div>
+                    <div id="uploadErrors" style="margin-top: 0.5rem; color: #ff4040; font-size: 0.8rem; max-height: 100px; overflow-y: auto;"></div>
+                </div>
+                
+                <div class="bulk-options" style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label style="color: #8892b0; font-size: 0.9rem; font-weight: bold; display: block; margin-bottom: 0.3rem;">Auto-resize images:</label>
+                        <select id="resizeOption" style="background: rgba(0, 0, 0, 0.5); border: 1px solid #00f5ff; border-radius: 5px; padding: 0.5rem; color: white; font-family: Arial, sans-serif; font-weight: bold; width: 100%;">
+                            <option value="none">Keep original size</option>
+                            <option value="small">Small (800px)</option>
+                            <option value="medium" selected>Medium (1200px)</option>
+                            <option value="large">Large (1920px)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color: #8892b0; font-size: 0.9rem; font-weight: bold; display: block; margin-bottom: 0.3rem;">Upload mode:</label>
+                        <select id="uploadMode" style="background: rgba(0, 0, 0, 0.5); border: 1px solid #00f5ff; border-radius: 5px; padding: 0.5rem; color: white; font-family: Arial, sans-serif; font-weight: bold; width: 100%;">
+                            <option value="append" selected>Add to existing gallery</option>
+                            <option value="replace">Replace entire gallery</option>
+                            <option value="sections">Create new sections</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1rem; padding: 0.8rem; background: rgba(255, 165, 0, 0.1); border-radius: 5px; border: 1px solid rgba(255, 165, 0, 0.3);">
+                    <div style="color: #ffaa00; font-size: 0.8rem; font-weight: bold;">
+                        💡 Tips: Max 20 images per batch • Supports JPG, PNG, GIF, WebP • Each file max 5MB
+                    </div>
+                </div>
+            </div>
+            <div class="column-selector">
+                <label for="columnSelect">Grid Columns:</label>
+                <select id="columnSelect" onchange="changeColumns()">
+                    <option value="auto">Auto</option>
+                    <option value="1">1 Column</option>
+                    <option value="2">2 Columns</option>
+                    <option value="3">3 Columns</option>
+                    <option value="4">4 Columns</option>
+                    <option value="5">5 Columns</option>
+                    <option value="6">6 Columns</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items will be dynamically generated -->
+        </div>
+    </div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-text" id="modalText"></p>
+        </div>
+    </div>
+    
+    <div class="fullscreen-viewer" id="fullscreenViewer">
+        <div class="viewer-container">
+            <button class="viewer-nav prev" onclick="previousImage()">‹</button>
+            <img id="viewerImage" class="viewer-image" onclick="toggleZoom()" alt="Fullscreen view">
+            <button class="viewer-nav next" onclick="nextImage()">›</button>
+        </div>
+        <button class="viewer-close" onclick="closeFullscreenViewer()">×</button>
+        <div class="viewer-info">
+            <div class="viewer-counter" id="viewerCounter">1 / 1</div>
+        </div>
+    </div>
+    
+    <div class="photo-editor" id="photoEditor">
+        <div class="editor-container">
+            <div class="editor-canvas-area">
+                <canvas id="editorCanvas" class="editor-canvas"></canvas>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                    <button class="editor-btn success" onclick="saveEditedImage()">💾 SAVE CHANGES</button>
+                    <button class="editor-btn danger" onclick="closePhotoEditor()">❌ CANCEL</button>
+                </div>
+            </div>
+            
+            <div class="editor-controls">
+                <div class="control-group">
+                    <div class="control-title">🎨 FILTERS</div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn" onclick="applyFilter('none')">Original</button>
+                        <button class="filter-btn" onclick="applyFilter('grayscale')">B&W</button>
+                        <button class="filter-btn" onclick="applyFilter('sepia')">Sepia</button>
+                        <button class="filter-btn" onclick="applyFilter('invert')">Invert</button>
+                        <button class="filter-btn" onclick="applyFilter('blur')">Blur</button>
+                        <button class="filter-btn" onclick="applyFilter('sharpen')">Sharpen</button>
+                        <button class="filter-btn" onclick="applyFilter('vintage')">Vintage</button>
+                        <button class="filter-btn" onclick="applyFilter('neon')">Neon</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-title">🔧 ADJUSTMENTS</div>
+                    <div class="control-label">
+                        <span>Brightness</span>
+                        <span id="brightnessValue">100</span>
+                    </div>
+                    <input type="range" class="control-slider" id="brightness" min="0" max="200" value="100" oninput="adjustImage()">
+                    
+                    <div class="control-label">
+                        <span>Contrast</span>
+                        <span id="contrastValue">100</span>
+                    </div>
+                    <input type="range" class="control-slider" id="contrast" min="0" max="200" value="100" oninput="adjustImage()">
+                    
+                    <div class="control-label">
+                        <span>Saturation</span>
+                        <span id="saturationValue">100</span>
+                    </div>
+                    <input type="range" class="control-slider" id="saturation" min="0" max="200" value="100" oninput="adjustImage()">
+                    
+                    <div class="control-label">
+                        <span>Hue</span>
+                        <span id="hueValue">0</span>
+                    </div>
+                    <input type="range" class="control-slider" id="hue" min="-180" max="180" value="0" oninput="adjustImage()">
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-title">✂️ CROP & RESIZE</div>
+                    <button class="editor-btn" onclick="startCrop()">Start Cropping</button>
+                    <button class="editor-btn" onclick="applyCrop()">Apply Crop</button>
+                    <button class="editor-btn" onclick="cancelCrop()">Cancel Crop</button>
+                    
+                    <div class="control-label" style="margin-top: 1rem;">
+                        <span>Scale</span>
+                        <span id="scaleValue">100</span>
+                    </div>
+                    <input type="range" class="control-slider" id="scale" min="10" max="200" value="100" oninput="scaleImage()">
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-title">🔄 TRANSFORM</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                        <button class="editor-btn" onclick="rotateImage(90)">↻ 90°</button>
+                        <button class="editor-btn" onclick="rotateImage(-90)">↺ 90°</button>
+                        <button class="editor-btn" onclick="flipImage('horizontal')">↔ Flip H</button>
+                        <button class="editor-btn" onclick="flipImage('vertical')">↕ Flip V</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-title">🎯 RESET</div>
+                    <button class="editor-btn danger" onclick="resetImage()">Reset All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Security Configuration
+        const SECURITY_CONFIG = {
+            MAX_LOGIN_ATTEMPTS: 3,
+            SESSION_TIMEOUT: 60 * 60 * 1000, // 60 minutes
+            MAX_FILE_SIZE: 5 * 1024 * 1024, // 5MB
+            ALLOWED_FILE_TYPES: ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'],
+            MAX_SECTIONS: 100,
+            MAX_BULK_UPLOAD: 20, // Maximum files per bulk upload
+            RATE_LIMIT_WINDOW: 60000, // 1 minute
+            MAX_REQUESTS_PER_WINDOW: 50,
+            LOCKOUT_INTERVALS: [30, 300, 1800, 3600, 21600], // 30s, 5m, 30m, 1h, 6h
+            SERVER_SYNC_INTERVAL: 30000, // Sync with server every 30 seconds
+            TIME_DRIFT_TOLERANCE: 5000 // 5 seconds tolerance for time drift
+        };
+        
+        // Time Synchronization
+        let serverTimeOffset = 0; // Difference between server time and local time
+        let lastSyncTime = 0;
+        let syncInProgress = false;
+        
+        // Security State
+        let loginAttempts = 0;
+        let lockoutEndTime = null;
+        let lockoutLevel = 0;
+        let sessionStartTime = null;
+        let sessionTimer = null;
+        let requestCount = 0;
+        let rateLimitWindow = getServerTime();
+        let currentCaptcha = null;
+        
+        // Gallery State
+        let galleryItems = [];
+        let nextItemId = 0;
+        let isAdminLoggedIn = false;
+        let currentMode = 'user';
+        const adminEmail = "admin@hackerade.com";
+        let currentAdminPassword = "Zerobyte@1337X";
+        let resetToken = null;
+        let resetTokenExpiry = null;
+        
+        // Default gallery data
+        const defaultGalleryData = [
+            { icon: '🧠', title: 'Neural Networks', description: 'AI-generated masterpieces', modalTitle: 'Neural Networks', modalDescription: 'Advanced AI-generated artwork using deep learning algorithms to create stunning visual experiences.' },
+            { icon: '⚛️', title: 'Quantum Realms', description: 'Parallel dimension visuals', modalTitle: 'Quantum Realms', modalDescription: 'Explore parallel dimensions through quantum-inspired digital art that bends reality and perception.' },
+            { icon: '🌐', title: 'Cyber Landscapes', description: 'Virtual world environments', modalTitle: 'Cyber Landscapes', modalDescription: 'Immersive digital environments that showcase the beauty of virtual worlds and cyberpunk aesthetics.' },
+            { icon: '💎', title: 'Holographic Art', description: '3D light sculptures', modalTitle: 'Holographic Art', modalDescription: 'Three-dimensional light sculptures that exist in the space between reality and imagination.' },
+            { icon: '📊', title: 'Data Streams', description: 'Information flow visualizations', modalTitle: 'Data Streams', modalDescription: 'Visualizations of information flow in the digital age, transforming raw data into beautiful art.' },
+            { icon: '🌈', title: 'Neon Dreams', description: 'Synthwave aesthetics', modalTitle: 'Neon Dreams', modalDescription: 'Vibrant neon-inspired artwork that captures the essence of retro-futurism and synthwave culture.' }
+        ];
+        
+        // Time Synchronization Functions
+        function getServerTime() {
+            return Date.now() + serverTimeOffset;
+        }
+        
+        function formatServerTime(timestamp) {
+            return new Date(timestamp || getServerTime()).toISOString();
+        }
+        
+        async function syncWithServer() {
+            if (syncInProgress) return;
+            
+            syncInProgress = true;
+            const startTime = Date.now();
+            
+            try {
+                // Simulate server time sync (in production, this would be an API call)
+                const simulatedNetworkDelay = Math.random() * 100 + 50; // 50-150ms
+                
+                await new Promise(resolve => setTimeout(resolve, simulatedNetworkDelay));
+                
+                // Simulate server response with current server time
+                const serverTime = Date.now() + Math.random() * 2000 - 1000; // Simulate slight server time difference
+                const roundTripTime = Date.now() - startTime;
+                
+                // Calculate server time offset accounting for network delay
+                const estimatedServerTime = serverTime + (roundTripTime / 2);
+                const newOffset = estimatedServerTime - Date.now();
+                
+                // Only update if the time drift is significant
+                if (Math.abs(newOffset - serverTimeOffset) > SECURITY_CONFIG.TIME_DRIFT_TOLERANCE) {
+                    serverTimeOffset = newOffset;
+                    showSecurityNotice(`Time synchronized with server (offset: ${Math.round(serverTimeOffset)}ms)`);
+                    
+                    // Update all time-dependent operations
+                    updateTimeBasedSecurity();
+                }
+                
+                lastSyncTime = getServerTime();
+                
+                // Update sync status display
+                const syncStatusElement = document.getElementById('syncStatus');
+                if (syncStatusElement) {
+                    const offsetText = Math.abs(serverTimeOffset) < 100 ? 'Synced' : `±${Math.round(serverTimeOffset)}ms`;
+                    syncStatusElement.textContent = offsetText;
+                    syncStatusElement.style.color = Math.abs(serverTimeOffset) < 1000 ? '#00ff00' : '#ffff00';
+                }
+                
+            } catch (error) {
+                console.warn('Server time sync failed:', error);
+                showSecurityNotice('Time sync failed - using local time');
+            } finally {
+                syncInProgress = false;
+            }
+        }
+        
+        function updateTimeBasedSecurity() {
+            const now = getServerTime();
+            
+            // Update rate limiting window
+            if (now - rateLimitWindow > SECURITY_CONFIG.RATE_LIMIT_WINDOW) {
+                requestCount = 0;
+                rateLimitWindow = now;
+            }
+            
+            // Check if lockout has expired
+            if (lockoutEndTime && now >= lockoutEndTime) {
+                lockoutEndTime = null;
+                const timerElement = document.getElementById('lockoutTimer');
+                const loginBtn = document.getElementById('loginBtn');
+                
+                if (timerElement) timerElement.style.display = 'none';
+                if (loginBtn) {
+                    loginBtn.disabled = false;
+                    loginBtn.style.opacity = '1';
+                    loginBtn.style.cursor = 'pointer';
+                }
+                showSecurityNotice('Account unlocked by server time sync');
+            }
+            
+            // Update session timer if active
+            if (sessionStartTime && isAdminLoggedIn) {
+                const elapsed = now - sessionStartTime;
+                if (elapsed >= SECURITY_CONFIG.SESSION_TIMEOUT) {
+                    adminLogout();
+                    showSecurityNotice('Session expired by server time');
+                }
+            }
+        }
+        
+        function startPeriodicTimeSync() {
+            // Initial sync
+            syncWithServer();
+            
+            // Periodic sync
+            setInterval(() => {
+                syncWithServer();
+            }, SECURITY_CONFIG.SERVER_SYNC_INTERVAL);
+            
+            // Quick sync check every 5 seconds
+            setInterval(() => {
+                updateTimeBasedSecurity();
+            }, 5000);
+        }
+        
+        // Security Functions
+        function checkRateLimit() {
+            const now = getServerTime();
+            if (now - rateLimitWindow > SECURITY_CONFIG.RATE_LIMIT_WINDOW) {
+                requestCount = 0;
+                rateLimitWindow = now;
+            }
+            
+            requestCount++;
+            if (requestCount > SECURITY_CONFIG.MAX_REQUESTS_PER_WINDOW) {
+                showSecurityNotice('Rate limit exceeded. Please wait before making more requests.');
+                return false;
+            }
+            return true;
+        }
+        
+        function sanitizeInput(input) {
+            if (typeof input !== 'string') return '';
+            return input.replace(/[<>\"'&]/g, function(match) {
+                const escape = {
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#x27;',
+                    '&': '&amp;'
+                };
+                return escape[match];
+            });
+        }
+        
+        function validateFileUpload(file) {
+            if (!file) return { valid: false, error: 'No file selected' };
+            
+            if (file.size > SECURITY_CONFIG.MAX_FILE_SIZE) {
+                return { valid: false, error: 'File size exceeds 5MB limit' };
+            }
+            
+            if (!SECURITY_CONFIG.ALLOWED_FILE_TYPES.includes(file.type)) {
+                return { valid: false, error: 'Invalid file type. Only images allowed.' };
+            }
+            
+            return { valid: true };
+        }
+        
+        function showSecurityNotice(message) {
+            const notice = document.getElementById('securityNotice');
+            notice.textContent = '🔒 ' + message;
+            notice.style.display = 'block';
+            setTimeout(() => {
+                notice.style.display = 'none';
+            }, 5000);
+        }
+        
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 20) + 1;
+            const num2 = Math.floor(Math.random() * 20) + 1;
+            const operators = ['+', '-', '*'];
+            const operator = operators[Math.floor(Math.random() * operators.length)];
+            
+            let answer;
+            switch(operator) {
+                case '+': answer = num1 + num2; break;
+                case '-': answer = num1 - num2; break;
+                case '*': answer = num1 * num2; break;
+            }
+            
+            currentCaptcha = {
+                question: `${num1} ${operator} ${num2}`,
+                answer: answer
+            };
+            
+            document.getElementById('captchaQuestion').textContent = currentCaptcha.question;
+        }
+        
+        function isAccountLocked() {
+            if (lockoutEndTime && getServerTime() < lockoutEndTime) {
+                const remainingTime = Math.ceil((lockoutEndTime - getServerTime()) / 1000);
+                const minutes = Math.floor(remainingTime / 60);
+                const seconds = remainingTime % 60;
+                
+                if (minutes > 0) {
+                    showSecurityNotice(`Account locked for ${minutes}m ${seconds}s (server time)`);
+                } else {
+                    showSecurityNotice(`Account locked for ${seconds}s (server time)`);
+                }
+                return true;
+            }
+            return false;
+        }
+        
+        function setLockout() {
+            const lockoutDuration = SECURITY_CONFIG.LOCKOUT_INTERVALS[Math.min(lockoutLevel, SECURITY_CONFIG.LOCKOUT_INTERVALS.length - 1)];
+            lockoutEndTime = getServerTime() + (lockoutDuration * 1000);
+            lockoutLevel++;
+            
+            const minutes = Math.floor(lockoutDuration / 60);
+            const seconds = lockoutDuration % 60;
+            
+            if (minutes > 0) {
+                showSecurityNotice(`Account locked for ${minutes} minutes ${seconds} seconds (server time)`);
+            } else {
+                showSecurityNotice(`Account locked for ${seconds} seconds (server time)`);
+            }
+        }
+        
+        function startSessionTimer() {
+            sessionStartTime = getServerTime();
+            sessionTimer = setInterval(() => {
+                const elapsed = getServerTime() - sessionStartTime;
+                const remaining = SECURITY_CONFIG.SESSION_TIMEOUT - elapsed;
+                
+                if (remaining <= 0) {
+                    adminLogout();
+                    showSecurityNotice('Session expired for security (server time)');
+                    return;
+                }
+                
+                const minutes = Math.floor(remaining / 60000);
+                const seconds = Math.floor((remaining % 60000) / 1000);
+                const sessionElement = document.getElementById('sessionTimer');
+                if (sessionElement) {
+                    sessionElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    sessionElement.title = `Server time: ${formatServerTime()}`;
+                }
+            }, 1000);
+        }
+        
+        function stopSessionTimer() {
+            if (sessionTimer) {
+                clearInterval(sessionTimer);
+                sessionTimer = null;
+            }
+            sessionStartTime = null;
+        }
+        
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                
+                const colors = ['#00f5ff', '#ff00ff', '#00ff00', '#ffff00'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Gallery Management Functions
+        function createGalleryItem(data, index) {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.onclick = () => {
+                const image = document.getElementById('image-' + index);
+                if (image && image.classList.contains('visible')) {
+                    openFullscreenViewer(index);
+                }
+            };
+            
+            item.innerHTML = `
+                <button class="upload-btn" onclick="event.stopPropagation(); document.getElementById('file-${index}').click()">📷</button>
+                <button class="edit-btn" onclick="event.stopPropagation(); openPhotoEditor(${index})">✏️</button>
+                <button class="delete-btn" onclick="event.stopPropagation(); deleteSection(${index})">🗑️</button>
+                <input type="file" id="file-${index}" class="file-input" accept="image/*" onchange="uploadImage(this, ${index})">
+                <div class="item-content">
+                    <img id="image-${index}" class="item-image" alt="Uploaded image">
+                    <div class="item-icon" id="icon-${index}">${data.icon}</div>
+                </div>
+            `;
+            
+            return item;
+        }
+        
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            
+            galleryItems.forEach((item, index) => {
+                const element = createGalleryItem(item, index);
+                grid.appendChild(element);
+            });
+            
+            updateAdminButtons();
+        }
+        
+        function addNewSection() {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            if (!checkRateLimit()) return;
+            
+            if (galleryItems.length >= SECURITY_CONFIG.MAX_SECTIONS) {
+                showSecurityNotice('Maximum sections limit reached');
+                return;
+            }
+            
+            const icons = ['🎨', '🖼️', '🌟', '💫', '🔮', '🎭', '🎪', '🎨', '🖌️', '🎯'];
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            
+            const newItem = {
+                icon: randomIcon,
+                title: `New Section ${galleryItems.length + 1}`,
+                description: 'Click to customize this section',
+                modalTitle: `New Section ${galleryItems.length + 1}`,
+                modalDescription: 'This is a new gallery section. Upload an image and customize the content.'
+            };
+            
+            galleryItems.push(newItem);
+            renderGallery();
+            showSecurityNotice('New section added successfully');
+        }
+        
+        function deleteSection(index) {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            if (!checkRateLimit()) return;
+            
+            if (confirm('Are you sure you want to delete this section?')) {
+                galleryItems.splice(index, 1);
+                renderGallery();
+                showSecurityNotice('Section deleted successfully');
+            }
+        }
+        
+        function deleteLastSection() {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            if (!checkRateLimit()) return;
+            
+            if (galleryItems.length === 0) {
+                showSecurityNotice('No sections to delete');
+                return;
+            }
+            
+            if (confirm('Delete the last section?')) {
+                galleryItems.pop();
+                renderGallery();
+                showSecurityNotice('Last section deleted');
+            }
+        }
+        
+        function clearAllSections() {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            if (!checkRateLimit()) return;
+            
+            if (confirm('Are you sure you want to clear all sections? This cannot be undone.')) {
+                galleryItems = [];
+                renderGallery();
+                showSecurityNotice('All sections cleared');
+            }
+        }
+        
+        function resetToDefault() {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            if (!checkRateLimit()) return;
+            
+            if (confirm('Reset to default gallery layout?')) {
+                galleryItems = [...defaultGalleryData];
+                renderGallery();
+                showSecurityNotice('Gallery reset to default');
+            }
+        }
+        
+        function changeColumns() {
+            const select = document.getElementById('columnSelect');
+            const grid = document.getElementById('galleryGrid');
+            
+            // Remove all column classes
+            grid.className = 'gallery-grid';
+            
+            if (select.value !== 'auto') {
+                grid.classList.add(`cols-${select.value}`);
+            }
+        }
+        
+        // Fullscreen Viewer Variables
+        let currentViewerIndex = 0;
+        let viewerImages = [];
+        let isZoomed = false;
+        
+        // Fullscreen Viewer Functions
+        function openFullscreenViewer(index) {
+            // Get all images that are uploaded
+            viewerImages = [];
+            galleryItems.forEach((item, i) => {
+                const image = document.getElementById('image-' + i);
+                if (image && image.classList.contains('visible')) {
+                    viewerImages.push({
+                        index: i,
+                        src: image.src
+                    });
+                }
+            });
+            
+            if (viewerImages.length === 0) return;
+            
+            // Find the current image in the viewer array
+            currentViewerIndex = viewerImages.findIndex(img => img.index === index);
+            if (currentViewerIndex === -1) currentViewerIndex = 0;
+            
+            showCurrentImage();
+            document.getElementById('fullscreenViewer').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeFullscreenViewer() {
+            document.getElementById('fullscreenViewer').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            isZoomed = false;
+            document.getElementById('viewerImage').classList.remove('zoomed');
+        }
+        
+        function showCurrentImage() {
+            if (viewerImages.length === 0) return;
+            
+            const currentImage = viewerImages[currentViewerIndex];
+            document.getElementById('viewerImage').src = currentImage.src;
+            document.getElementById('viewerCounter').textContent = `${currentViewerIndex + 1} / ${viewerImages.length}`;
+            
+            // Reset zoom
+            isZoomed = false;
+            document.getElementById('viewerImage').classList.remove('zoomed');
+        }
+        
+        function nextImage() {
+            if (viewerImages.length === 0) return;
+            currentViewerIndex = (currentViewerIndex + 1) % viewerImages.length;
+            showCurrentImage();
+        }
+        
+        function previousImage() {
+            if (viewerImages.length === 0) return;
+            currentViewerIndex = (currentViewerIndex - 1 + viewerImages.length) % viewerImages.length;
+            showCurrentImage();
+        }
+        
+        function toggleZoom() {
+            const image = document.getElementById('viewerImage');
+            isZoomed = !isZoomed;
+            
+            if (isZoomed) {
+                image.classList.add('zoomed');
+            } else {
+                image.classList.remove('zoomed');
+            }
+        }
+
+        // Modal functions (kept for compatibility)
+        function openModal(title, description) {
+            document.getElementById('modalTitle').textContent = sanitizeInput(title);
+            document.getElementById('modalText').textContent = sanitizeInput(description);
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        // Admin authentication
+        function adminLogin() {
+            if (!checkRateLimit()) return;
+            
+            // Check if account is locked
+            if (isAccountLocked()) return;
+            
+            const password = document.getElementById('adminPassword').value;
+            const captchaAnswer = parseInt(document.getElementById('captchaAnswer').value);
+            
+            // Validate captcha first
+            if (!currentCaptcha || captchaAnswer !== currentCaptcha.answer) {
+                showSecurityNotice('Incorrect captcha answer!');
+                generateCaptcha();
+                document.getElementById('captchaAnswer').value = '';
+                return;
+            }
+            
+            if (password === currentAdminPassword) {
+                // Successful login
+                isAdminLoggedIn = true;
+                loginAttempts = 0;
+                lockoutLevel = 0; // Reset lockout level on successful login
+                lockoutEndTime = null;
+                
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminLoggedIn').style.display = 'block';
+                showAdminControls();
+                updateAdminButtons();
+                startSessionTimer();
+                showSecurityNotice('Admin login successful');
+                
+                // Clear form
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('captchaAnswer').value = '';
+                generateCaptcha();
+            } else {
+                // Failed login
+                loginAttempts++;
+                showSecurityNotice(`Incorrect password! Attempts: ${loginAttempts}/${SECURITY_CONFIG.MAX_LOGIN_ATTEMPTS}`);
+                
+                // Clear form and generate new captcha
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('captchaAnswer').value = '';
+                generateCaptcha();
+                
+                if (loginAttempts >= SECURITY_CONFIG.MAX_LOGIN_ATTEMPTS) {
+                    setLockout();
+                    loginAttempts = 0; // Reset attempts after lockout
+                    startLockoutTimer();
+                }
+            }
+        }
+        
+        function startLockoutTimer() {
+            const timerElement = document.getElementById('lockoutTimer');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            timerElement.style.display = 'block';
+            loginBtn.disabled = true;
+            loginBtn.style.opacity = '0.5';
+            loginBtn.style.cursor = 'not-allowed';
+            
+            const updateTimer = () => {
+                if (lockoutEndTime && getServerTime() < lockoutEndTime) {
+                    const remainingTime = Math.ceil((lockoutEndTime - getServerTime()) / 1000);
+                    const minutes = Math.floor(remainingTime / 60);
+                    const seconds = remainingTime % 60;
+                    
+                    if (minutes > 0) {
+                        timerElement.textContent = `🔒 Account locked: ${minutes}m ${seconds}s remaining (server time)`;
+                    } else {
+                        timerElement.textContent = `🔒 Account locked: ${seconds}s remaining (server time)`;
+                    }
+                    timerElement.title = `Server time: ${formatServerTime()}`;
+                    
+                    setTimeout(updateTimer, 1000);
+                } else {
+                    // Lockout expired
+                    timerElement.style.display = 'none';
+                    loginBtn.disabled = false;
+                    loginBtn.style.opacity = '1';
+                    loginBtn.style.cursor = 'pointer';
+                    lockoutEndTime = null;
+                    showSecurityNotice('Account unlocked by server time. You may try again.');
+                }
+            };
+            
+            updateTimer();
+        }
+        
+        function showForgotPassword() {
+            document.getElementById('adminLogin').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'block';
+            document.getElementById('resetPasswordForm').style.display = 'none';
+        }
+        
+        function showLoginForm() {
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            document.getElementById('resetPasswordForm').style.display = 'none';
+            clearFormInputs();
+        }
+        
+        function clearFormInputs() {
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('resetEmail').value = '';
+            document.getElementById('resetCode').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+        
+        function sendResetToken() {
+            if (!checkRateLimit()) return;
+            
+            const email = document.getElementById('resetEmail').value.trim();
+            
+            if (!email) {
+                showSecurityNotice('Please enter an email address');
+                return;
+            }
+            
+            if (email !== adminEmail) {
+                showSecurityNotice('Email not found in admin records');
+                return;
+            }
+            
+            resetToken = Math.floor(100000 + Math.random() * 900000).toString();
+            resetTokenExpiry = getServerTime() + (15 * 60 * 1000); // 15 minutes from server time
+            
+            const expiryTime = new Date(resetTokenExpiry).toLocaleTimeString();
+            alert(`Reset code sent to ${email}\n\nDEMO CODE: ${resetToken}\nExpires at: ${expiryTime} (server time)\n\n(In production, this would be sent via email)`);
+            
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            document.getElementById('resetPasswordForm').style.display = 'block';
+        }
+        
+        function resetPassword() {
+            if (!checkRateLimit()) return;
+            
+            const code = document.getElementById('resetCode').value.trim();
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            
+            if (!resetToken || getServerTime() > resetTokenExpiry) {
+                const timeExpired = resetTokenExpiry ? new Date(resetTokenExpiry).toLocaleTimeString() : 'unknown';
+                showSecurityNotice(`Reset code expired at ${timeExpired} (server time). Please request a new one.`);
+                showForgotPassword();
+                return;
+            }
+            
+            if (code !== resetToken) {
+                showSecurityNotice('Invalid reset code');
+                return;
+            }
+            
+            if (!newPass || newPass.length < 8) {
+                showSecurityNotice('Password must be at least 8 characters long');
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                showSecurityNotice('Passwords do not match');
+                return;
+            }
+            
+            // Check password strength
+            const hasUpper = /[A-Z]/.test(newPass);
+            const hasLower = /[a-z]/.test(newPass);
+            const hasNumber = /\d/.test(newPass);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(newPass);
+            
+            if (!(hasUpper && hasLower && hasNumber && hasSpecial)) {
+                showSecurityNotice('Password must contain uppercase, lowercase, number, and special character');
+                return;
+            }
+            
+            currentAdminPassword = newPass;
+            resetToken = null;
+            resetTokenExpiry = null;
+            
+            showSecurityNotice('Password reset successfully! You can now login with your new password.');
+            showLoginForm();
+        }
+        
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminLoggedIn').style.display = 'none';
+            hideAdminControls();
+            updateAdminButtons();
+            stopSessionTimer();
+            clearFormInputs();
+            showSecurityNotice('Admin logged out');
+        }
+        
+        function showAdminControls() {
+            document.getElementById('adminControls').classList.add('visible');
+        }
+        
+        function hideAdminControls() {
+            document.getElementById('adminControls').classList.remove('visible');
+        }
+        
+        function updateAdminButtons() {
+            const uploadButtons = document.querySelectorAll('.upload-btn');
+            const editButtons = document.querySelectorAll('.edit-btn');
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            
+            [uploadButtons, editButtons, deleteButtons].forEach(buttons => {
+                buttons.forEach(btn => {
+                    btn.style.display = isAdminLoggedIn ? 'block' : 'none';
+                });
+            });
+            
+            // Show edit buttons only for images that have been uploaded
+            if (isAdminLoggedIn) {
+                editButtons.forEach((btn, index) => {
+                    const image = document.getElementById(`image-${index}`);
+                    btn.style.display = (image && image.classList.contains('visible')) ? 'block' : 'none';
+                });
+            }
+        }
+        
+        // Mode switching functions
+        function switchToUserMode() {
+            currentMode = 'user';
+            updateModeButtons();
+            hideAdminPanel();
+            hideAdminControls();
+            if (isAdminLoggedIn) {
+                adminLogout();
+            }
+        }
+        
+        function switchToAdminMode() {
+            currentMode = 'admin';
+            updateModeButtons();
+            showAdminPanel();
+        }
+        
+        function updateModeButtons() {
+            const userBtn = document.getElementById('userBtn');
+            const adminBtn = document.getElementById('adminBtn');
+            
+            userBtn.classList.remove('active');
+            adminBtn.classList.remove('active');
+            
+            if (currentMode === 'user') {
+                userBtn.classList.add('active');
+            } else {
+                adminBtn.classList.add('active');
+            }
+        }
+        
+        function showAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+        
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+        
+        // Image upload function
+        function uploadImage(input, index) {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            if (!checkRateLimit()) return;
+            
+            const file = input.files[0];
+            if (!file) return;
+            
+            const validation = validateFileUpload(file);
+            if (!validation.valid) {
+                showSecurityNotice(validation.error);
+                input.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const image = document.getElementById('image-' + index);
+                const icon = document.getElementById('icon-' + index);
+                const galleryItem = image.closest('.gallery-item');
+                const itemContent = image.closest('.item-content');
+                
+                image.src = e.target.result;
+                image.classList.add('visible');
+                icon.style.display = 'none';
+                
+                galleryItem.classList.add('has-image');
+                itemContent.classList.add('with-image');
+                
+                updateAdminButtons();
+                showSecurityNotice('Image uploaded successfully');
+            };
+            
+            reader.onerror = function() {
+                showSecurityNotice('Error reading file');
+                input.value = '';
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // Bulk Upload Functions
+        function handleBulkUpload(files) {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            processBulkFiles(files, 'bulk');
+        }
+        
+        function handleFolderUpload(files) {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            processBulkFiles(files, 'folder');
+        }
+        
+        async function processBulkFiles(files, uploadType) {
+            if (!checkRateLimit()) return;
+            
+            // Convert FileList to Array and filter images
+            const imageFiles = Array.from(files).filter(file => 
+                SECURITY_CONFIG.ALLOWED_FILE_TYPES.includes(file.type)
+            );
+            
+            if (imageFiles.length === 0) {
+                showSecurityNotice('No valid image files found');
+                return;
+            }
+            
+            if (imageFiles.length > SECURITY_CONFIG.MAX_BULK_UPLOAD) {
+                showSecurityNotice(`Too many files! Maximum ${SECURITY_CONFIG.MAX_BULK_UPLOAD} images per batch`);
+                return;
+            }
+            
+            // Show progress UI
+            const progressContainer = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const progressCount = document.getElementById('progressCount');
+            const errorContainer = document.getElementById('uploadErrors');
+            
+            progressContainer.style.display = 'block';
+            progressText.textContent = `Processing ${uploadType} upload...`;
+            progressCount.textContent = `0/${imageFiles.length}`;
+            progressBar.style.width = '0%';
+            errorContainer.innerHTML = '';
+            
+            const uploadMode = document.getElementById('uploadMode').value;
+            const resizeOption = document.getElementById('resizeOption').value;
+            
+            // Prepare gallery based on upload mode
+            if (uploadMode === 'replace') {
+                galleryItems = [];
+            }
+            
+            let processedCount = 0;
+            let successCount = 0;
+            let errors = [];
+            
+            // Process files in batches to avoid overwhelming the browser
+            const batchSize = 3;
+            for (let i = 0; i < imageFiles.length; i += batchSize) {
+                const batch = imageFiles.slice(i, i + batchSize);
+                
+                await Promise.all(batch.map(async (file, batchIndex) => {
+                    const fileIndex = i + batchIndex;
+                    
+                    try {
+                        // Validate file
+                        const validation = validateFileUpload(file);
+                        if (!validation.valid) {
+                            errors.push(`${file.name}: ${validation.error}`);
+                            return;
+                        }
+                        
+                        // Process image
+                        const processedImage = await processImageFile(file, resizeOption);
+                        
+                        // Add to gallery based on mode
+                        if (uploadMode === 'sections') {
+                            // Create new section for each image
+                            const newSection = {
+                                icon: '🖼️',
+                                title: getFileNameWithoutExtension(file.name),
+                                description: `Uploaded ${uploadType === 'folder' ? 'from folder' : 'image'}`,
+                                modalTitle: getFileNameWithoutExtension(file.name),
+                                modalDescription: `Image uploaded via ${uploadType} upload on ${new Date().toLocaleDateString()}`
+                            };
+                            galleryItems.push(newSection);
+                            
+                            // Wait for DOM update
+                            await new Promise(resolve => setTimeout(resolve, 50));
+                            renderGallery();
+                            
+                            // Set the image
+                            const newIndex = galleryItems.length - 1;
+                            setImageToGalleryItem(newIndex, processedImage, file.name);
+                        } else {
+                            // Append mode or replace mode
+                            const targetIndex = findAvailableSlot();
+                            if (targetIndex !== -1) {
+                                setImageToGalleryItem(targetIndex, processedImage, file.name);
+                            } else {
+                                // Create new section if no available slot
+                                const newSection = {
+                                    icon: '🖼️',
+                                    title: getFileNameWithoutExtension(file.name),
+                                    description: 'Bulk uploaded image',
+                                    modalTitle: getFileNameWithoutExtension(file.name),
+                                    modalDescription: `Bulk uploaded on ${new Date().toLocaleDateString()}`
+                                };
+                                galleryItems.push(newSection);
+                                renderGallery();
+                                
+                                const newIndex = galleryItems.length - 1;
+                                setImageToGalleryItem(newIndex, processedImage, file.name);
+                            }
+                        }
+                        
+                        successCount++;
+                        
+                    } catch (error) {
+                        errors.push(`${file.name}: Processing failed`);
+                        console.error('File processing error:', error);
+                    } finally {
+                        processedCount++;
+                        
+                        // Update progress
+                        const progress = (processedCount / imageFiles.length) * 100;
+                        progressBar.style.width = progress + '%';
+                        progressCount.textContent = `${processedCount}/${imageFiles.length}`;
+                        
+                        if (errors.length > 0) {
+                            errorContainer.innerHTML = errors.map(error => 
+                                `<div style="margin-bottom: 0.2rem;">⚠️ ${error}</div>`
+                            ).join('');
+                        }
+                    }
+                }));
+                
+                // Small delay between batches
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            // Final update
+            progressText.textContent = `Upload complete! ${successCount}/${imageFiles.length} images processed`;
+            
+            if (successCount > 0) {
+                updateAdminButtons();
+                showSecurityNotice(`Bulk upload completed: ${successCount} images added successfully`);
+            }
+            
+            // Hide progress after delay
+            setTimeout(() => {
+                progressContainer.style.display = 'none';
+            }, 3000);
+            
+            // Clear file inputs
+            document.getElementById('bulkFileInput').value = '';
+            document.getElementById('folderInput').value = '';
+        }
+        
+        function processImageFile(file, resizeOption) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    if (resizeOption === 'none') {
+                        resolve(e.target.result);
+                        return;
+                    }
+                    
+                    // Create image for resizing
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        
+                        // Determine target size
+                        let maxSize;
+                        switch (resizeOption) {
+                            case 'small': maxSize = 800; break;
+                            case 'medium': maxSize = 1200; break;
+                            case 'large': maxSize = 1920; break;
+                            default: maxSize = Math.max(img.width, img.height);
+                        }
+                        
+                        // Calculate new dimensions
+                        let { width, height } = img;
+                        if (width > height) {
+                            if (width > maxSize) {
+                                height = (height * maxSize) / width;
+                                width = maxSize;
+                            }
+                        } else {
+                            if (height > maxSize) {
+                                width = (width * maxSize) / height;
+                                height = maxSize;
+                            }
+                        }
+                        
+                        // Resize image
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        resolve(canvas.toDataURL('image/jpeg', 0.9));
+                    };
+                    
+                    img.onerror = () => reject(new Error('Image loading failed'));
+                    img.src = e.target.result;
+                };
+                
+                reader.onerror = () => reject(new Error('File reading failed'));
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function findAvailableSlot() {
+            for (let i = 0; i < galleryItems.length; i++) {
+                const image = document.getElementById('image-' + i);
+                if (!image || !image.classList.contains('visible')) {
+                    return i;
+                }
+            }
+            return -1; // No available slot
+        }
+        
+        function setImageToGalleryItem(index, imageSrc, fileName) {
+            const image = document.getElementById('image-' + index);
+            const icon = document.getElementById('icon-' + index);
+            
+            if (image && icon) {
+                const galleryItem = image.closest('.gallery-item');
+                const itemContent = image.closest('.item-content');
+                
+                image.src = imageSrc;
+                image.classList.add('visible');
+                image.alt = fileName;
+                icon.style.display = 'none';
+                
+                if (galleryItem) galleryItem.classList.add('has-image');
+                if (itemContent) itemContent.classList.add('with-image');
+            }
+        }
+        
+        function getFileNameWithoutExtension(fileName) {
+            return fileName.replace(/\.[^/.]+$/, '').replace(/[_-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+        
+        // Photo Editor Variables and Functions
+        let currentEditingIndex = -1;
+        let originalImageData = null;
+        let canvas = null;
+        let ctx = null;
+        let currentImage = null;
+        let imageTransforms = {
+            brightness: 100,
+            contrast: 100,
+            saturation: 100,
+            hue: 0,
+            scale: 100,
+            rotation: 0,
+            flipH: false,
+            flipV: false,
+            filter: 'none'
+        };
+        let cropData = null;
+        let isCropping = false;
+        
+        function openPhotoEditor(index) {
+            if (!isAdminLoggedIn) {
+                showSecurityNotice('Admin access required');
+                return;
+            }
+            
+            const image = document.getElementById('image-' + index);
+            if (!image.src || !image.classList.contains('visible')) {
+                showSecurityNotice('No image to edit');
+                return;
+            }
+            
+            currentEditingIndex = index;
+            canvas = document.getElementById('editorCanvas');
+            ctx = canvas.getContext('2d');
+            
+            currentImage = new Image();
+            currentImage.onload = function() {
+                const maxWidth = 600;
+                const maxHeight = 400;
+                let { width, height } = this;
+                
+                if (width > maxWidth) {
+                    height = (height * maxWidth) / width;
+                    width = maxWidth;
+                }
+                if (height > maxHeight) {
+                    width = (width * maxHeight) / height;
+                    height = maxHeight;
+                }
+                
+                canvas.width = width;
+                canvas.height = height;
+                
+                drawImage();
+                resetControls();
+                document.getElementById('photoEditor').style.display = 'flex';
+            };
+            currentImage.src = image.src;
+        }
+        
+        function closePhotoEditor() {
+            document.getElementById('photoEditor').style.display = 'none';
+            currentEditingIndex = -1;
+            originalImageData = null;
+            currentImage = null;
+            resetControls();
+        }
+        
+        function drawImage() {
+            if (!currentImage || !canvas) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            ctx.translate(centerX, centerY);
+            
+            if (imageTransforms.rotation !== 0) {
+                ctx.rotate((imageTransforms.rotation * Math.PI) / 180);
+            }
+            
+            let scaleX = imageTransforms.flipH ? -1 : 1;
+            let scaleY = imageTransforms.flipV ? -1 : 1;
+            
+            const scale = imageTransforms.scale / 100;
+            scaleX *= scale;
+            scaleY *= scale;
+            
+            ctx.scale(scaleX, scaleY);
+            ctx.filter = getFilterString();
+            
+            ctx.drawImage(currentImage, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+            
+            ctx.restore();
+        }
+        
+        function getFilterString() {
+            let filters = [];
+            
+            if (imageTransforms.brightness !== 100) {
+                filters.push(`brightness(${imageTransforms.brightness}%)`);
+            }
+            if (imageTransforms.contrast !== 100) {
+                filters.push(`contrast(${imageTransforms.contrast}%)`);
+            }
+            if (imageTransforms.saturation !== 100) {
+                filters.push(`saturate(${imageTransforms.saturation}%)`);
+            }
+            if (imageTransforms.hue !== 0) {
+                filters.push(`hue-rotate(${imageTransforms.hue}deg)`);
+            }
+            
+            switch (imageTransforms.filter) {
+                case 'grayscale':
+                    filters.push('grayscale(100%)');
+                    break;
+                case 'sepia':
+                    filters.push('sepia(100%)');
+                    break;
+                case 'invert':
+                    filters.push('invert(100%)');
+                    break;
+                case 'blur':
+                    filters.push('blur(2px)');
+                    break;
+                case 'vintage':
+                    filters.push('sepia(50%) contrast(120%) brightness(90%)');
+                    break;
+                case 'neon':
+                    filters.push('contrast(150%) saturate(200%) hue-rotate(90deg)');
+                    break;
+            }
+            
+            return filters.length > 0 ? filters.join(' ') : 'none';
+        }
+        
+        function adjustImage() {
+            imageTransforms.brightness = document.getElementById('brightness').value;
+            imageTransforms.contrast = document.getElementById('contrast').value;
+            imageTransforms.saturation = document.getElementById('saturation').value;
+            imageTransforms.hue = document.getElementById('hue').value;
+            
+            document.getElementById('brightnessValue').textContent = imageTransforms.brightness;
+            document.getElementById('contrastValue').textContent = imageTransforms.contrast;
+            document.getElementById('saturationValue').textContent = imageTransforms.saturation;
+            document.getElementById('hueValue').textContent = imageTransforms.hue;
+            
+            drawImage();
+        }
+        
+        function scaleImage() {
+            imageTransforms.scale = document.getElementById('scale').value;
+            document.getElementById('scaleValue').textContent = imageTransforms.scale;
+            drawImage();
+        }
+        
+        function applyFilter(filterType) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            imageTransforms.filter = filterType;
+            drawImage();
+        }
+        
+        function rotateImage(degrees) {
+            imageTransforms.rotation = (imageTransforms.rotation + degrees) % 360;
+            drawImage();
+        }
+        
+        function flipImage(direction) {
+            if (direction === 'horizontal') {
+                imageTransforms.flipH = !imageTransforms.flipH;
+            } else {
+                imageTransforms.flipV = !imageTransforms.flipV;
+            }
+            drawImage();
+        }
+        
+        function resetImage() {
+            imageTransforms = {
+                brightness: 100,
+                contrast: 100,
+                saturation: 100,
+                hue: 0,
+                scale: 100,
+                rotation: 0,
+                flipH: false,
+                flipV: false,
+                filter: 'none'
+            };
+            resetControls();
+            drawImage();
+        }
+        
+        function resetControls() {
+            document.getElementById('brightness').value = 100;
+            document.getElementById('contrast').value = 100;
+            document.getElementById('saturation').value = 100;
+            document.getElementById('hue').value = 0;
+            document.getElementById('scale').value = 100;
+            
+            document.getElementById('brightnessValue').textContent = '100';
+            document.getElementById('contrastValue').textContent = '100';
+            document.getElementById('saturationValue').textContent = '100';
+            document.getElementById('hueValue').textContent = '0';
+            document.getElementById('scaleValue').textContent = '100';
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.filter-btn').classList.add('active');
+        }
+        
+        function startCrop() {
+            isCropping = true;
+            canvas.style.cursor = 'crosshair';
+            showSecurityNotice('Click and drag on the image to select crop area');
+        }
+        
+        function applyCrop() {
+            if (!cropData) {
+                showSecurityNotice('Please select a crop area first');
+                return;
+            }
+            
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            tempCanvas.width = cropData.width;
+            tempCanvas.height = cropData.height;
+            
+            tempCtx.drawImage(canvas, cropData.x, cropData.y, cropData.width, cropData.height, 0, 0, cropData.width, cropData.height);
+            
+            canvas.width = cropData.width;
+            canvas.height = cropData.height;
+            ctx.drawImage(tempCanvas, 0, 0);
+            
+            cancelCrop();
+        }
+        
+        function cancelCrop() {
+            isCropping = false;
+            cropData = null;
+            canvas.style.cursor = 'default';
+        }
+        
+        function saveEditedImage() {
+            if (currentEditingIndex === -1) return;
+            
+            const dataURL = canvas.toDataURL('image/png');
+            const galleryImage = document.getElementById('image-' + currentEditingIndex);
+            galleryImage.src = dataURL;
+            
+            closePhotoEditor();
+            showSecurityNotice('Image saved successfully');
+        }
+        
+        // Event Listeners
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('adminPassword') === document.activeElement || 
+                    document.getElementById('captchaAnswer') === document.activeElement) {
+                    adminLogin();
+                } else if (document.getElementById('resetEmail') === document.activeElement) {
+                    sendResetToken();
+                } else if (document.getElementById('resetCode') === document.activeElement || 
+                          document.getElementById('newPassword') === document.activeElement || 
+                          document.getElementById('confirmPassword') === document.activeElement) {
+                    resetPassword();
+                }
+            }
+            if (e.key === 'Escape') {
+                closeModal();
+                closePhotoEditor();
+                closeFullscreenViewer();
+            }
+            
+            // Fullscreen viewer navigation
+            if (document.getElementById('fullscreenViewer').style.display === 'flex') {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    previousImage();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    nextImage();
+                } else if (e.key === ' ') {
+                    e.preventDefault();
+                    toggleZoom();
+                }
+            }
+        });
+        
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Fullscreen viewer click outside to close
+        document.getElementById('fullscreenViewer').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFullscreenViewer();
+            }
+        });
+        
+        // Mouse wheel zoom in fullscreen viewer
+        document.getElementById('fullscreenViewer').addEventListener('wheel', function(e) {
+            if (e.target.closest('.viewer-image')) {
+                e.preventDefault();
+                if (e.deltaY < 0) {
+                    // Scroll up - zoom in
+                    if (!isZoomed) toggleZoom();
+                } else {
+                    // Scroll down - zoom out
+                    if (isZoomed) toggleZoom();
+                }
+            }
+        });
+        
+        // Continuous Typing Animation with Glitch Effects
+        const slogans = [
+            "INEVITABLE SEC-OPS",
+            "CYBER WARFARE READY",
+            "DIGITAL FORTRESS MODE",
+            "QUANTUM ENCRYPTION",
+            "NEURAL NETWORK ACTIVE",
+            "ZERO-DAY PROTECTION",
+            "BLOCKCHAIN SECURED",
+            "AI THREAT DETECTION"
+        ];
+        
+        let currentSloganIndex = 0;
+        let currentCharIndex = 0;
+        let isTyping = true;
+        let typingSpeed = 100;
+        let pauseTime = 2000;
+        let deleteSpeed = 50;
+        
+        function typeSlogan() {
+            const subtitleElement = document.getElementById('subtitle');
+            const currentSlogan = slogans[currentSloganIndex];
+            
+            if (isTyping) {
+                // Typing phase
+                if (currentCharIndex < currentSlogan.length) {
+                    subtitleElement.textContent = currentSlogan.substring(0, currentCharIndex + 1);
+                    currentCharIndex++;
+                    
+                    // Random glitch effect during typing
+                    if (Math.random() < 0.1) {
+                        triggerGlitchEffect();
+                    }
+                    
+                    // Variable typing speed for more natural feel
+                    const randomDelay = typingSpeed + (Math.random() * 50 - 25);
+                    setTimeout(typeSlogan, randomDelay);
+                } else {
+                    // Finished typing, pause before deleting
+                    setTimeout(() => {
+                        isTyping = false;
+                        typeSlogan();
+                    }, pauseTime);
+                }
+            } else {
+                // Deleting phase
+                if (currentCharIndex > 0) {
+                    subtitleElement.textContent = currentSlogan.substring(0, currentCharIndex - 1);
+                    currentCharIndex--;
+                    
+                    // Occasional glitch during deletion
+                    if (Math.random() < 0.05) {
+                        triggerGlitchEffect();
+                    }
+                    
+                    setTimeout(typeSlogan, deleteSpeed);
+                } else {
+                    // Finished deleting, move to next slogan
+                    currentSloganIndex = (currentSloganIndex + 1) % slogans.length;
+                    isTyping = true;
+                    
+                    // Brief pause before starting next slogan
+                    setTimeout(typeSlogan, 300);
+                }
+            }
+        }
+        
+        function triggerGlitchEffect() {
+            const subtitleElement = document.getElementById('subtitle');
+            subtitleElement.classList.add('glitch');
+            
+            // Random glitch duration
+            const glitchDuration = 200 + Math.random() * 300;
+            
+            setTimeout(() => {
+                subtitleElement.classList.remove('glitch');
+            }, glitchDuration);
+            
+            // Random text corruption during glitch
+            if (Math.random() < 0.3) {
+                const originalText = subtitleElement.textContent;
+                const corruptedText = corruptText(originalText);
+                subtitleElement.textContent = corruptedText;
+                
+                setTimeout(() => {
+                    subtitleElement.textContent = originalText;
+                }, 100);
+            }
+        }
+        
+        function corruptText(text) {
+            const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?~`';
+            let corrupted = '';
+            
+            for (let i = 0; i < text.length; i++) {
+                if (Math.random() < 0.3) {
+                    corrupted += glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                } else {
+                    corrupted += text[i];
+                }
+            }
+            
+            return corrupted;
+        }
+        
+        // Random glitch triggers
+        function startRandomGlitches() {
+            setInterval(() => {
+                if (Math.random() < 0.1) { // 10% chance every interval
+                    triggerGlitchEffect();
+                }
+            }, 3000);
+        }
+        
+        // Initialize application
+        window.addEventListener('load', function() {
+            createParticles();
+            galleryItems = [...defaultGalleryData];
+            renderGallery();
+            switchToUserMode();
+            generateCaptcha(); // Initialize captcha
+            
+            // Start server time synchronization
+            startPeriodicTimeSync();
+            
+            showSecurityNotice('Secure gallery loaded with server time sync');
+            
+            // Start the continuous typing animation
+            setTimeout(() => {
+                typeSlogan();
+                startRandomGlitches();
+            }, 1000);
+        });
+        
+        // Security monitoring
+        window.addEventListener('beforeunload', function() {
+            if (isAdminLoggedIn) {
+                adminLogout();
+            }
+        });
+        
+        // Prevent right-click context menu on images (basic protection)
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+        
+        // Prevent drag and drop of images (basic protection)
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f12b1933261da3',t:'MTc1NTE4MjAxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

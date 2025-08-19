@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackerade Cybersecurity - Loading</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated background particles */
+        .bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        
+        .particle:nth-child(odd) {
+            background: #00ff88;
+            animation-duration: 8s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main loading container */
+        .loading-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px;
+        }
+        
+
+        
+        /* Text elements */
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #00ff00;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            animation: auto-hover 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            animation: auto-hover-tagline 3.5s ease-in-out infinite, glow-green 2s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes auto-hover {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+                text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            }
+            50% {
+                transform: scale(1.05) translateY(-5px);
+                text-shadow: 0 0 40px rgba(0, 255, 0, 1), 0 0 60px rgba(0, 255, 0, 0.8);
+                letter-spacing: 4px;
+            }
+        }
+        
+        @keyframes auto-hover-tagline {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+                text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+            }
+            50% {
+                transform: scale(1.03) translateY(-3px);
+                text-shadow: 0 0 30px rgba(0, 255, 136, 1), 0 0 45px rgba(0, 255, 136, 0.8);
+                letter-spacing: 3px;
+            }
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(0, 255, 0, 1), 0 0 40px rgba(0, 255, 0, 0.8);
+            }
+        }
+        
+        @keyframes glow-green {
+            from {
+                text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+            }
+            to {
+                text-shadow: 0 0 25px rgba(0, 255, 136, 1), 0 0 35px rgba(0, 255, 136, 0.8);
+            }
+        }
+        
+        /* Loading bar */
+        .loading-bar-container {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00ff88, #00ff00);
+            background-size: 200% 100%;
+            border-radius: 2px;
+            animation: loading 3s ease-in-out infinite, gradient-shift 2s linear infinite;
+            width: 0%;
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        /* Loading text */
+        .loading-text {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.8;
+            animation: fade 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes fade {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .logo-emblem {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .loading-bar-container {
+                width: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-emblem {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .main-title {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .tagline {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+            
+            .loading-bar-container {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles" id="particles"></div>
+    
+    <!-- Main loading container -->
+    <div class="loading-container">
+
+        
+        <!-- Main title and tagline -->
+        <h1 class="main-title">HACKERADE</h1>
+        <p class="tagline">INEVITABLE SEC-OPS</p>
+        
+        <!-- Loading bar -->
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+        
+        <!-- Loading text -->
+        <p class="loading-text">Initializing Security Protocols...</p>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Update loading text
+        function updateLoadingText() {
+            const loadingTexts = [
+                'Initializing Security Protocols...',
+                'Scanning Network Perimeter...',
+                'Activating Threat Detection...',
+                'Loading Cyber Defense Systems...',
+                'Establishing Secure Connection...',
+                'Deploying Security Measures...'
+            ];
+            
+            const loadingTextElement = document.querySelector('.loading-text');
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % loadingTexts.length;
+                loadingTextElement.textContent = loadingTexts[currentIndex];
+            }, 1000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            updateLoadingText();
+            
+            // Simulate loading completion after 1 second
+            setTimeout(() => {
+                document.querySelector('.loading-text').textContent = 'Security Systems Online!';
+                document.querySelector('.loading-bar').style.width = '100%';
+                
+                // Add completion effects
+                setTimeout(() => {
+                    document.querySelector('.loading-text').textContent = 'Access Granted - Redirecting...';
+                    document.querySelector('.loading-text').style.color = '#00ff00';
+                    
+                    // Fade out effect before redirect
+                    document.body.style.transition = 'opacity 1s ease-out';
+                    document.body.style.opacity = '0';
+                    
+                    // Redirect to main site after fade out
+                    setTimeout(() => {
+                        // Replace 'https://your-main-site.com' with your actual website URL
+                        window.location.href = 'index.html';
+                        
+                        // Alternative: If you want to redirect to a specific page
+                        // window.location.href = '/dashboard';
+                        // window.location.href = '/home';
+                    }, 100);
+                }, 500);
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b4dc4f42a20942',t:'MTc1NDU0OTY0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
